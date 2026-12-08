@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const s=new mongoose.Schema({findingId:{type:String,unique:true,required:true},organization:{type:mongoose.Schema.Types.ObjectId,ref:'Organization',required:true},assessment:{type:mongoose.Schema.Types.ObjectId,ref:'Assessment',required:true},policy:{type:mongoose.Schema.Types.ObjectId,ref:'Policy'},title:{type:String,required:true},description:String,evidence:[{type:mongoose.Schema.Types.ObjectId,ref:'Evidence'}],riskLevel:{type:String,enum:['Low','Medium','High','Critical'],default:'Medium'},recommendation:String,status:{type:String,enum:['Open','In Progress','Resolved','Closed'],default:'Open'}},{timestamps:true});
+s.index({assessment:1,title:1},{unique:true});export default mongoose.model('Finding',s);

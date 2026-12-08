@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const s=new mongoose.Schema({recommendationId:{type:String,unique:true,required:true},finding:{type:mongoose.Schema.Types.ObjectId,ref:'Finding',required:true},organization:{type:mongoose.Schema.Types.ObjectId,ref:'Organization',required:true},description:String,responsibleDepartment:String,assignedPerson:String,priority:{type:String,enum:['Low','Medium','High','Critical'],default:'Medium'},dueDate:Date,status:{type:String,enum:['Pending','In Progress','Completed','Overdue'],default:'Pending'},completionDate:Date,auditorComments:String},{timestamps:true});
+export default mongoose.model('Recommendation',s);

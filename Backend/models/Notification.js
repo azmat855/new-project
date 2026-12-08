@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const s=new mongoose.Schema({recipient:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},title:String,message:String,type:{type:String,enum:['assessment','completion','finding','recommendation','overdue','system'],default:'system'},link:String,read:{type:Boolean,default:false}},{timestamps:true});
+export default mongoose.model('Notification',s);

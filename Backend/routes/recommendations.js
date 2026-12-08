@@ -1,0 +1,4 @@
+import express from 'express';import Recommendation from '../models/Recommendation.js';import {protect} from '../middleware/auth.js';const r=express.Router();r.use(protect);
+r.get('/',async(req,res)=>{await Recommendation.updateMany({dueDate:{$lt:new Date()},status:{$ne:'Completed'}},{status:'Overdue'});res.json({success:true,data:await Recommendation.find().populate('finding organization').sort('-createdAt')});});
+r.post('/',async(req,res)=>{const count=await Recommendation.countDocuments();res.status(201).json({success:true,data:await Recommendation.create({...req.body,recommendationId:`R-${new Date().getFullYear()}-${count+1}`})});});
+r.put('/:id',async(req,res)=>{const b={...req.body};if(b.status==='Completed')b.completionDate=new Date();const data=await Recommendation.findByIdAndUpdate(req.params.id,b,{new:true,runValidators:true});res.json({success:true,data});});export default r;

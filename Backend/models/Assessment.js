@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const s=new mongoose.Schema({title:{type:String,required:true},organization:{type:mongoose.Schema.Types.ObjectId,ref:'Organization',required:true},auditor:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},auditType:String,startDate:Date,endDate:Date,description:String,status:{type:String,enum:['Draft','In Progress','Completed','Under Review'],default:'Draft'},complianceScore:{type:Number,default:0},stats:{total:Number,answered:Number,compliant:Number,nonCompliant:Number,notApplicable:Number}},{timestamps:true});
+export default mongoose.model('Assessment',s);

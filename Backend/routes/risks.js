@@ -1,0 +1,3 @@
+import express from 'express';import Risk from '../models/Risk.js';import {protect} from '../middleware/auth.js';const r=express.Router();r.use(protect);
+r.get('/',async(req,res)=>res.json({success:true,data:await Risk.find().populate('finding').sort('-score')}));
+r.put('/:id',async(req,res)=>{const b=req.body,l=Math.max(1,Math.min(5,Number(b.likelihood))),i=Math.max(1,Math.min(5,Number(b.impact))),score=l*i,level=score<=4?'Low':score<=9?'Medium':score<=16?'High':'Critical';const data=await Risk.findByIdAndUpdate(req.params.id,{...b,likelihood:l,impact:i,score,level,description:`Risk score ${score}: ${level}`},{new:true,runValidators:true});res.json({success:true,data});});export default r;
